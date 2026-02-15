@@ -1,0 +1,94 @@
+.base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+
+.base:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Variants */
+.default {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.default:hover {
+    opacity: 0.9;
+}
+
+.destructive {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+}
+
+.destructive:hover {
+    opacity: 0.9;
+}
+
+.outline {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--foreground);
+}
+
+.outline:hover {
+    background-color: var(--secondary);
+}
+
+.secondary {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+}
+
+.secondary:hover {
+    opacity: 0.8;
+}
+
+.ghost {
+    background-color: transparent;
+    color: var(--foreground);
+}
+
+.ghost:hover {
+    background-color: var(--secondary);
+}
+
+.link {
+    background-color: transparent;
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Sizes */
+.sizeDefault {
+    height: 2.5rem;
+    padding: 0 1rem;
+}
+
+.sizeSm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+}
+
+.sizeLg {
+    height: 2.75rem;
+    padding: 0 2rem;
+}
+
+.sizeIcon {
+    height: 2.5rem;
+    width: 2.5rem;
+}

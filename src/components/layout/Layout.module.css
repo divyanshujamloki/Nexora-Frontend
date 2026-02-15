@@ -1,0 +1,128 @@
+/* Responsive Layout Styles */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem;
+    display: none;
+    /* Hidden on mobile */
+    flex-direction: column;
+    z-index: 50;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+}
+
+
+/* Show sidebar on desktop */
+@media (min-width: 1024px) {
+    .sidebar {
+        display: flex;
+    }
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2.5rem;
+    padding-left: 0.5rem;
+    padding-top: 0.5rem;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    color: var(--muted-foreground);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.navItem:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+/* Active State */
+.active {
+    background-color: rgba(37, 99, 235, 0.08);
+    /* Light blue tint */
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background-color: var(--primary);
+    border-radius: 0 4px 4px 0;
+}
+
+.dashboardMain {
+    margin-left: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    transition: margin-left 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+    .dashboardMain {
+        margin-left: 260px;
+    }
+}
+
+.header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.content {
+    padding: 1.5rem;
+    flex: 1;
+    max-width: 100%;
+    margin: 0 auto;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .content {
+        padding: 2.5rem;
+        max-width: 1600px;
+    }
+}
